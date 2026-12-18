@@ -1,12 +1,18 @@
 /* Service worker: keeps the app screen available offline and sends pending bills in the background. */
 importScripts("/vendor/dexie.min.js", "/js/outbox.js");
 
-const CACHE = "pos-shell-v2";
+const CACHE = "pos-shell-v3";
 const SHELL = [
     "/",
     "/vendor/bootstrap/bootstrap.min.css",
     "/vendor/bootstrap/bootstrap.bundle.min.js",
     "/vendor/dexie.min.js",
+    "/vendor/fontawesome/css/fontawesome.min.css",
+    "/vendor/fontawesome/css/solid.min.css",
+    "/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "/vendor/fonts/inter-latin-wght-normal.woff2",
+    "/vendor/fonts/inter-latin-ext-wght-normal.woff2",
+    "/css/pos.css",
     "/js/outbox.js",
     "/js/pos.js",
     "/manifest.webmanifest",
@@ -84,6 +90,7 @@ self.addEventListener("fetch", (event) => {
     if (
         url.pathname.startsWith("/vendor/") ||
         url.pathname.startsWith("/js/") ||
+        url.pathname.startsWith("/css/") ||
         url.pathname.startsWith("/icons/") ||
         url.pathname === "/manifest.webmanifest"
     ) {
